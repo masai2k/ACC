@@ -60,9 +60,7 @@ impl CommandEngine {
             let remainder = &text[after_prefix..];
             let trimmed = remainder.trim_start();
             let whitespace_len = remainder.len() - trimmed.len();
-            let block_id_end = trimmed
-                .find(char::is_whitespace)
-                .unwrap_or(trimmed.len());
+            let block_id_end = trimmed.find(char::is_whitespace).unwrap_or(trimmed.len());
             let block_id = trimmed[..block_id_end].trim();
 
             if block_id.is_empty() || !block_id.starts_with('€') {
@@ -83,7 +81,10 @@ impl CommandEngine {
             let variable_name = text[variable_start..variable_end].trim();
 
             if variable_name.is_empty() {
-                bail!("Dopo {} serve il nome della variabile di destinazione", block_id);
+                bail!(
+                    "Dopo {} serve il nome della variabile di destinazione",
+                    block_id
+                );
             }
 
             let raw_code = text[code_start..closing_start].trim();
@@ -377,9 +378,7 @@ mod tests {
     fn number_add_and_random() {
         let mut engine = CommandEngine::default();
         let result = engine
-            .process_text(
-                r#"910cmds{number.add$total#40@2[}@{]number.random#910$total@910$total}"#,
-            )
+            .process_text(r#"910cmds{number.add$total#40@2[}@{]number.random#910$total@910$total}"#)
             .unwrap();
         assert_eq!(result.output, "42");
         assert_eq!(result.variables.get("total").unwrap(), "42");

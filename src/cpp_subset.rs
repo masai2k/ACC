@@ -158,10 +158,7 @@ struct Program {
 }
 
 pub fn execute(source: &str, block_id: &str) -> Result<i64> {
-    let marked_source = source.replace(
-        &format!("acc€var<{}>", block_id),
-        "__ACC_RETURN_MARKER__;",
-    );
+    let marked_source = source.replace(&format!("acc€var<{}>", block_id), "__ACC_RETURN_MARKER__;");
     let cleaned = strip_comments(&marked_source);
     let tokens = tokenize(&cleaned)?;
     let mut parser = Parser::new(tokens);
@@ -171,7 +168,12 @@ pub fn execute(source: &str, block_id: &str) -> Result<i64> {
         .functions
         .iter()
         .find_map(|(name, function)| function.has_marker.then(|| name.clone()))
-        .or_else(|| program.functions.contains_key("main").then(|| "main".to_string()))
+        .or_else(|| {
+            program
+                .functions
+                .contains_key("main")
+                .then(|| "main".to_string())
+        })
         .ok_or_else(|| anyhow!("Nessuna funzione con acc€var<{}> e nessun main()", block_id))?;
 
     let mut executor = Executor::new(program)?;
@@ -813,13 +815,21 @@ fn eval_binary(operator: &str, left: CValue, right: CValue) -> Result<CValue> {
                 if b == 0 {
                     bail!("Divisione per zero");
                 }
-                if a == i64::MIN && b == -1 { i64::MIN } else { a / b }
+                if a == i64::MIN && b == -1 {
+                    i64::MIN
+                } else {
+                    a / b
+                }
             }
             "%" => {
                 if b == 0 {
                     bail!("Modulo per zero");
                 }
-                if a == i64::MIN && b == -1 { 0 } else { a % b }
+                if a == i64::MIN && b == -1 {
+                    0
+                } else {
+                    a % b
+                }
             }
             "==" => return comparison(a == b),
             "!=" => return comparison(a != b),

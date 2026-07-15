@@ -419,12 +419,27 @@ fn respond_json(request: Request, status: StatusCode, value: &serde_json::Value)
     let response = Response::from_string(body)
         .with_status_code(status)
         .with_header(
-            Header::from_bytes(&b"Content-Type"[..], &b"application/json; charset=utf-8"[..])
-                .unwrap(),
+            Header::from_bytes(
+                &b"Content-Type"[..],
+                &b"application/json; charset=utf-8"[..],
+            )
+            .unwrap(),
         )
         .with_header(Header::from_bytes(&b"Access-Control-Allow-Origin"[..], &b"*"[..]).unwrap())
-        .with_header(Header::from_bytes(&b"Access-Control-Allow-Headers"[..], &b"Authorization, Content-Type"[..]).unwrap())
-        .with_header(Header::from_bytes(&b"Access-Control-Allow-Methods"[..], &b"GET, POST, OPTIONS"[..]).unwrap());
+        .with_header(
+            Header::from_bytes(
+                &b"Access-Control-Allow-Headers"[..],
+                &b"Authorization, Content-Type"[..],
+            )
+            .unwrap(),
+        )
+        .with_header(
+            Header::from_bytes(
+                &b"Access-Control-Allow-Methods"[..],
+                &b"GET, POST, OPTIONS"[..],
+            )
+            .unwrap(),
+        );
     let _ = request.respond(response);
 }
 
@@ -433,8 +448,20 @@ fn respond_bytes(request: Request, status: StatusCode, bytes: Vec<u8>, content_t
         .with_status_code(status)
         .with_header(Header::from_bytes(&b"Content-Type"[..], content_type.as_bytes()).unwrap())
         .with_header(Header::from_bytes(&b"Access-Control-Allow-Origin"[..], &b"*"[..]).unwrap())
-        .with_header(Header::from_bytes(&b"Access-Control-Allow-Headers"[..], &b"Authorization, Content-Type"[..]).unwrap())
-        .with_header(Header::from_bytes(&b"Access-Control-Allow-Methods"[..], &b"GET, POST, OPTIONS"[..]).unwrap());
+        .with_header(
+            Header::from_bytes(
+                &b"Access-Control-Allow-Headers"[..],
+                &b"Authorization, Content-Type"[..],
+            )
+            .unwrap(),
+        )
+        .with_header(
+            Header::from_bytes(
+                &b"Access-Control-Allow-Methods"[..],
+                &b"GET, POST, OPTIONS"[..],
+            )
+            .unwrap(),
+        );
     let _ = request.respond(response);
 }
 
@@ -575,7 +602,9 @@ fn click_mouse(payload: MouseClick) -> anyhow::Result<serde_json::Value> {
         .button(button, Direction::Click)
         .map_err(|e| anyhow::anyhow!(format!("Errore mouse click: {:?}", e)))?;
 
-    Ok(serde_json::json!({"ok": true, "action": "mouse.click", "x": payload.x, "y": payload.y, "button": payload.button}))
+    Ok(
+        serde_json::json!({"ok": true, "action": "mouse.click", "x": payload.x, "y": payload.y, "button": payload.button}),
+    )
 }
 
 fn scroll_mouse(payload: MouseScroll) -> anyhow::Result<serde_json::Value> {
@@ -663,7 +692,6 @@ fn press_hotkey(payload: HotKey) -> anyhow::Result<serde_json::Value> {
 
     Ok(serde_json::json!({"ok": true, "action": "keyboard.hotkey", "keys": payload.keys}))
 }
-
 
 #[derive(Debug, Deserialize)]
 struct ApplicationOpen {
