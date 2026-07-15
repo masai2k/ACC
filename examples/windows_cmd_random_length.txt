@@ -1,0 +1,1 @@
+curl -X POST http://localhost:8099/input/keyboard/type -H "Authorization: Bearer acc-local-key" -H "Content-Type: application/json" -d "{\"text\":\"910cmds{random$ciaooo#\\\"ciao\\\"@\\\"ciao come stai\\\"[}@{]text.long$booo#910$ciaooo[}@{]decimal.tobin#910$booo}a comestai\"}"

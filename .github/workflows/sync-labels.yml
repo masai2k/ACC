@@ -1,0 +1,35 @@
+name: Sync repository labels
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create or update labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh label create bug --color D73A4A --description "Errore o comportamento non previsto" --force
+          gh label create enhancement --color A2EEEF --description "Nuova funzionalità proposta" --force
+          gh label create rust --color DEA584 --description "Codice Rust o configurazione Cargo" --force
+          gh label create commands-910 --color 5319E7 --description "Motore o sintassi dei comandi 910" --force
+          gh label create github-actions --color 2088FF --description "Workflow e gestione GitHub Actions" --force
+          gh label create documentation --color 0075CA --description "Documentazione" --force
+          gh label create macos --color 000000 --description "macOS e pacchetto .app" --force
+          gh label create windows --color 1D76DB --description "Windows e file .exe" --force
+          gh label create dependencies --color 0366D6 --description "Aggiornamento dipendenze" --force
+          gh label create maintenance --color C5DEF5 --description "Manutenzione interna" --force
+          gh label create security --color B60205 --description "Sicurezza" --force
+          gh label create stale --color EDEDED --description "Issue o PR inattiva" --force
+          gh label create planned --color FBCA04 --description "Funzionalità pianificata" --force
+          gh label create pinned --color 0E8A16 --description "Non chiudere automaticamente" --force
+          gh label create work-in-progress --color D4C5F9 --description "Lavoro in corso" --force
+          gh label create fix --color D73A4A --description "Correzione" --force

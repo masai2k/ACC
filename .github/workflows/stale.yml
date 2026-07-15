@@ -1,0 +1,28 @@
+name: Stale issues
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v10
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          days-before-issue-stale: 60
+          days-before-issue-close: 21
+          stale-issue-label: stale
+          stale-issue-message: Questa issue non riceve aggiornamenti da 60 giorni. Verrà chiusa dopo 21 giorni senza nuove attività.
+          close-issue-message: Issue chiusa automaticamente per inattività. Può essere riaperta con nuove informazioni.
+          days-before-pr-stale: 45
+          days-before-pr-close: 21
+          stale-pr-label: stale
+          exempt-issue-labels: pinned,security,planned
+          exempt-pr-labels: pinned,security,work-in-progress

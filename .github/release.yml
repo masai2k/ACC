@@ -1,0 +1,21 @@
+changelog:
+  categories:
+    - title: Nuove funzionalità
+      labels:
+        - enhancement
+        - commands-910
+    - title: Correzioni
+      labels:
+        - bug
+        - fix
+    - title: Dipendenze e manutenzione
+      labels:
+        - dependencies
+        - github-actions
+        - maintenance
+    - title: Documentazione
+      labels:
+        - documentation
+    - title: Altre modifiche
+      labels:
+        - "*"

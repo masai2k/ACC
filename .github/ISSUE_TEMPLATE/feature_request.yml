@@ -1,0 +1,38 @@
+name: Richiesta funzionalità
+description: Proponi un endpoint o un comando ACC
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo di proposta
+      options:
+        - Endpoint API
+        - Comando 910
+        - Interfaccia server
+        - Build o distribuzione
+        - Altro
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Indica sintassi, parametri, risultato previsto ed esempio.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Utilità
+      description: Spiega quale problema risolve.
+    validations:
+      required: true
+  - type: checkboxes
+    id: approval
+    attributes:
+      label: Stato comando
+      options:
+        - label: Capisco che un nuovo comando 910 non è approvato finché non viene accettato esplicitamente.
+          required: true

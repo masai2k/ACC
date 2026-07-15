@@ -1,0 +1,36 @@
+rust:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/**/*.rs"
+          - "Cargo.toml"
+          - "rust-toolchain.toml"
+
+commands-910:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/command_engine.rs"
+          - "src/cpp_subset.rs"
+          - "docs/COMMANDS_910.md"
+          - "examples/**"
+
+github-actions:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+          - ".github/dependabot.yml"
+          - ".github/labeler.yml"
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.md"
+
+macos:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "build_macos_app.sh"
+
+windows:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "build_windows.ps1"
