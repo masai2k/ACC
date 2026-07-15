@@ -10,7 +10,7 @@ keywords = ["remote-control", "api", "desktop", "automation", "rust"]
 categories = ["network-programming", "gui"]
 
 [dependencies]
-eframe = "0.34"
+eframe = "0.35"
 tiny_http = "0.12"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
