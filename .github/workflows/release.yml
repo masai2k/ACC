@@ -18,7 +18,7 @@ jobs:
           toolchain: stable
       - run: chmod +x build_macos_app.sh && ./build_macos_app.sh
       - run: ditto -c -k --sequesterRsrc --keepParent dist/ACCServer.app ACCServer-macos-intel.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-macos
           path: ACCServer-macos-intel.zip
@@ -35,7 +35,7 @@ jobs:
         run: .\build_windows.ps1
       - shell: pwsh
         run: Compress-Archive -Path dist\ACCServer.exe -DestinationPath ACCServer-windows-x64.zip -Force
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-windows
           path: ACCServer-windows-x64.zip
